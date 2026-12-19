@@ -1,4 +1,3 @@
-
 # ELEC 3 - Node.js Programming
 
 ## Student Information
@@ -6,11 +5,13 @@
 - **Full Name:** MICA DANIELLE R. SORIANO
 - **Section:** IV-BSIT C
 - **Course:** ELEC 3 - Node.js Programming
-- **Submission:** Set 1
+- **Submission:** Set 1 and Set 2
 
 ## Project Overview
 
-This repository contains my self-paced learning activities in Node.js Programming. The activities focus on npm, package management, custom modules, command-line arguments, file system operations, and error handling.
+This repository contains my self-paced learning activities in Node.js Programming for Set 1 and Set 2.
+
+The activities focus on npm, package management, custom modules, command-line arguments, file system operations, error handling, HTTP servers, REST-style APIs, middleware, and API testing using Postman.
 
 ## Set 1 Activities
 
@@ -20,7 +21,17 @@ This repository contains my self-paced learning activities in Node.js Programmin
 | N2 | Modular Calculator | [View N2](set1/n2-calculator) |
 | N3 | File Manager with fs and path | [View N3](set1/n3-file-manager) |
 
+## Set 2 Activities
+
+| Activity | Description | Folder |
+|---|---|---|
+| N4 | Basic HTTP Server | [View N4](set2/n4-server) |
+| N5 | REST-style API | [View N5](set2/n5-api) |
+| N6 | Middleware and API Testing | [View N6](set2/n6-middleware) |
+
 ---
+
+# SET 1
 
 ## N1 - Node.js Setup and npm
 
@@ -58,7 +69,7 @@ npm start
 
 ## N2 - Modular Calculator
 
-A command-line calculator that performs arithmetic operations using reusable functions, modules, and command-line arguments.
+A command-line calculator that performs arithmetic operations using reusable functions, custom modules, and command-line arguments.
 
 ### Supported Operations
 
@@ -67,6 +78,7 @@ A command-line calculator that performs arithmetic operations using reusable fun
 - Multiplication
 - Division
 - Average
+- Error handling
 
 ### How to Run
 
@@ -82,6 +94,7 @@ node index.js average 90 95 85
 ```
 
 ### Screenshots
+
 #### Addition
 
 ![Addition](set1/n2-calculator/screenshots/01_addition.png)
@@ -174,12 +187,218 @@ node index.js delete demo.txt
 
 ---
 
+# SET 2
+
+## N4 - Basic HTTP Server
+
+A pink-themed personal website built using the built-in Node.js HTTP module. It demonstrates HTTP requests, responses, routing, status codes, and content-type headers.
+
+### Features
+
+- Pink-themed personal website
+- Home page
+- About page
+- Contact page
+- Navigation menu
+- 404 error handling
+
+### How to Run
+
+From the repository root:
+
+```powershell
+node set2/n4-server/index.js
+```
+
+### Website Routes
+
+| Route | Description | Status Code |
+|---|---|---|
+| / | Home Page | 200 |
+| /about | About Page | 200 |
+| /contact | Contact Page | 200 |
+| /test | Page Not Found | 404 |
+
+Server URL: http://localhost:8000
+
+### Screenshots
+
+#### Home Page
+
+![Home](set2/n4-server/screenshots/01_home.png)
+
+#### About Page
+
+![About](set2/n4-server/screenshots/02_about.png)
+
+#### Contact Page
+
+![Contact](set2/n4-server/screenshots/03_contact.png)
+
+#### 404 Error Page
+
+![404 Error](set2/n4-server/screenshots/04_not_found.png)
+
+---
+
+## N5 - REST-style API
+
+A Books REST-style API built using the Node.js HTTP module. The application performs CRUD operations using an array to temporarily store book records.
+
+### Features
+
+- Display all books
+- Display a specific book
+- Add a new book
+- Update an existing book
+- Delete a book
+- JSON responses
+- Input validation
+- Error handling
+
+### How to Run
+
+From the repository root:
+
+```powershell
+node set2/n5-api/index.js
+```
+
+Base URL: http://localhost:8001
+
+### API Endpoints
+
+| Method | Endpoint | Description | Status |
+|---|---|---|---|
+| GET | /api/books | Display all books | 200 |
+| GET | /api/books/:id | Display a specific book | 200 |
+| POST | /api/books | Add a new book | 201 |
+| PUT | /api/books/:id | Update a book | 200 |
+| DELETE | /api/books/:id | Delete a book | 200 |
+
+### Documentation
+
+[View N5 API Documentation](set2/n5-api/README.md)
+
+### Screenshots
+
+#### GET All Books
+
+![GET All](set2/n5-api/screenshots/01_get_all.png)
+
+#### GET Single Book
+
+![GET One](set2/n5-api/screenshots/02_get_one.png)
+
+#### POST - Add Book
+
+![POST](set2/n5-api/screenshots/03_post.png)
+
+#### PUT - Update Book
+
+![PUT](set2/n5-api/screenshots/04_put.png)
+
+#### DELETE - Remove Book
+
+![DELETE](set2/n5-api/screenshots/05_delete.png)
+
+#### Book Not Found
+
+![Book Not Found](set2/n5-api/screenshots/06_not_found.png)
+
+---
+
+## N6 - Middleware and API Testing
+
+An extended version of the Books REST-style API that implements custom logger middleware and JSON middleware.
+
+The application demonstrates the request-response cycle, middleware execution, and API endpoint testing using Postman.
+
+### Features
+
+- Custom logger middleware
+- HTTP method and URL logging
+- Date and time logging
+- JSON middleware
+- Middleware execution using next()
+- CRUD operations
+- Postman API testing
+
+### Middleware Flow
+
+```text
+Client Request
+      |
+Logger Middleware
+      |
+JSON Middleware
+      |
+Route Handler
+      |
+JSON Response
+```
+
+### How to Run
+
+From the repository root:
+
+```powershell
+node set2/n6-middleware/index.js
+```
+
+Base URL: http://localhost:8002
+
+### API Endpoints
+
+| Method | Endpoint | Description | Status |
+|---|---|---|---|
+| GET | /api/books | Display all books | 200 |
+| GET | /api/books/:id | Display a specific book | 200 |
+| POST | /api/books | Add a new book | 201 |
+| PUT | /api/books/:id | Update a book | 200 |
+| DELETE | /api/books/:id | Delete a book | 200 |
+
+### Written Explanation
+
+[View N6 Answers](set2/n6-middleware/N6_answers.docx)
+
+### Screenshots
+
+#### GET All Books
+
+![GET All](set2/n6-middleware/screenshots/01_get_all.png)
+
+#### GET Single Book
+
+![GET One](set2/n6-middleware/screenshots/02_get_one.png)
+
+#### POST - Add Book
+
+![POST](set2/n6-middleware/screenshots/03_post.png)
+
+#### PUT - Update Book
+
+![PUT](set2/n6-middleware/screenshots/04_put.png)
+
+#### DELETE - Remove Book
+
+![DELETE](set2/n6-middleware/screenshots/05_delete.png)
+
+#### Logger Middleware Output
+
+![Logger Middleware](set2/n6-middleware/screenshots/06_logger.png)
+
+---
+
 ## Technologies Used
 
 - Node.js
 - npm
 - JavaScript
+- HTML
+- CSS
 - VSCodium
+- Postman
 - Git
 - GitHub
 
@@ -193,3 +412,5 @@ node index.js delete demo.txt
 **MICA DANIELLE R. SORIANO**
 
 IV-BSIT C
+
+ELEC 3 - Node.js Programming
