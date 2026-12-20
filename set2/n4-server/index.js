@@ -1,7 +1,7 @@
 // Name: MICA DANIELLE R. SORIANO
 // Section: IV-BSIT C
 // Activity: N4 - Basic HTTP Server
-// Date: [Actual date]
+// Updated: December 20, 2026
 
 const http = require("http");
 
@@ -109,10 +109,13 @@ function page(title, content) {
 // Creates the HTTP server
 const server = http.createServer((req, res) => {
 
+    // Extracts the pathname without query parameters
+    const path = new URL(req.url, "http://localhost").pathname;
+
     res.setHeader("Content-Type", "text/html; charset=utf-8");
 
     // Home page
-    if (req.url === "/") {
+    if (path === "/") {
         res.statusCode = 200;
 
         res.end(page("Welcome to My Website!", `
@@ -123,7 +126,7 @@ const server = http.createServer((req, res) => {
     }
 
     // About page
-    else if (req.url === "/about") {
+    else if (path === "/about") {
         res.statusCode = 200;
 
         res.end(page("About Me", `
@@ -134,7 +137,7 @@ const server = http.createServer((req, res) => {
     }
 
     // Contact page
-    else if (req.url === "/contact") {
+    else if (path === "/contact") {
         res.statusCode = 200;
 
         res.end(page("Contact Me", `
